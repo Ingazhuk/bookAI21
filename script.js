@@ -403,7 +403,12 @@ function renderCatalogPage(grid, append) {
 function initMobileMenu() {
     const burger = document.querySelector('.burger');
     const nav = document.querySelector('.nav-links');
-    if (burger && nav) burger.addEventListener('click', () => nav.classList.toggle('open'));
+    if (burger && nav) {
+        burger.addEventListener('click', () => nav.classList.toggle('open'));
+        // закрываем меню после выбора пункта
+        nav.querySelectorAll('a').forEach(a =>
+            a.addEventListener('click', () => nav.classList.remove('open')));
+    }
 }
 function generateGradeSelectors() {
     [document.getElementById('mainGradeFilter'), document.getElementById('catalogGradeFilter')].forEach(sel => {

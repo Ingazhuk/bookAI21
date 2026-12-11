@@ -41,11 +41,13 @@ a {
 
 /* === ШАПКА И НАВИГАЦИЯ === */
 
-header { 
-    background: var(--primary); 
-    color: var(--surface); 
-    padding: 1rem 0; 
-    box-shadow: 0 3px 10px rgba(37, 99, 235, 0.15); 
+header {
+    position: relative;   /* ← меню теперь привязано к шапке */
+    z-index: 100;         /* ← меню поверх контента */
+    background: var(--primary);
+    color: var(--surface);
+    padding: 1rem 0;
+    box-shadow: 0 3px 10px rgba(37, 99, 235, 0.15);
 } /* Синяя шапка с лёгкой тенью */
 
 .header-inner { 
@@ -715,4 +717,22 @@ footer {
         object-fit: contain; 
         background: #fff; 
     }
+}
+
+/* === МОБИЛЬНЫЕ ДОРАБОТКИ === */
+@media (max-width: 768px) {
+    footer { 
+        padding-bottom: 100px; 
+    }        /* место под плавающей кнопкой чата */
+    .chat-widget { 
+        bottom: 16px; 
+        right: 16px; 
+    }
+    .chat-toggle { 
+        padding: 12px 18px; 
+        font-size: 0.9rem; 
+    }  /* компактнее на телефоне */
+    .search-section button, .filters button { 
+        width: 100%; 
+    } /* кнопки на всю ширину */
 }
