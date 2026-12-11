@@ -1,0 +1,718 @@
+/* === ЦВЕТОВАЯ СИСТЕМА И БАЗОВЫЕ НАСТРОЙКИ === */
+:root { /* Переменные для удобной смены палитры */
+    --primary: #2563eb;       /* Основной синий: доверие, фокус, образование */
+    --primary-dark: #1d4ed8;  /* Темнее для ховеров */
+    --accent: #0d9488;        /* Бирюзовый акцент: свежесть, рост */
+    --bg: #f8fafc;            /* Светлый фон страницы */
+    --surface: #ffffff;       /* Фон карточек, полей, окна чата */
+    --text: #0f172a;          /* Тёмный текст */
+    --text-muted: #64748b;    /* Второстепенный текст */
+    --border: #e2e8f0;        /* Мягкие границы */
+    --radius: 10px;           /* Единое скругление углов */
+}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+body { 
+    background: var(--bg); 
+    color: var(--text); 
+    line-height: 1.6; 
+    display: flex; 
+    flex-direction: column; 
+    min-height: 100vh; 
+} /* Растяжка на всю высоту */
+
+a { 
+    text-decoration: none; 
+    color: inherit; 
+    transition: 0.2s; 
+} /* Плавные переходы ссылок */
+
+.container { 
+    max-width: 1100px; 
+    margin: 0 auto; 
+    padding: 0 20px;
+    width: 100%; 
+} /* Центрирующий контейнер */
+
+/* === ШАПКА И НАВИГАЦИЯ === */
+
+header { 
+    background: var(--primary); 
+    color: var(--surface); 
+    padding: 1rem 0; 
+    box-shadow: 0 3px 10px rgba(37, 99, 235, 0.15); 
+} /* Синяя шапка с лёгкой тенью */
+
+.header-inner { 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+} /* Flex-расположение */
+
+.logo { 
+    font-size: 1.5rem; 
+    font-weight: 700; 
+    display: flex; 
+    align-items: center; 
+    gap: 8px; 
+} /* Логотип с отступом */
+
+.nav-links { 
+    display: flex; 
+    list-style: none; 
+    gap: 2rem; 
+} /* Горизонтальное меню */
+
+.nav-links a { 
+    padding: 6px 0; 
+    border-bottom: 2px solid transparent; 
+    font-weight: 500; 
+} /* Ссылки без подчёркивания */
+
+.nav-links a:hover, .nav-links a.active { 
+    border-bottom-color: var(--surface); 
+} /* Белое подчёркивание активной/наведённой */
+
+.burger { 
+    display: none; 
+    background: none; 
+    border: none; 
+    color: var(--surface); 
+    font-size: 1.8rem; 
+    cursor: pointer; 
+} /* Гамбургер (скрыт на ПК) */
+
+/* === ГЛАВНАЯ / ПОИСК === */
+
+main { 
+    flex: 1; 
+    padding: 3rem 0; 
+} /* Основной блок занимает свободное место */
+
+.hero { 
+    background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%); 
+    color: var(--surface); 
+    padding: 4.5rem 0 5rem; 
+    text-align: center; 
+    margin-bottom: 2.5rem; 
+    border-radius: 0 0 24px 24px; 
+} /* Градиентный блок-герой */
+
+.hero h1 { 
+    font-size: 2.8rem; 
+    margin-bottom: 0.8rem; 
+    text-shadow: 0 2px 4px rgba(0,0,0,0.2); 
+} /* Заголовок с лёгкой тенью */
+
+.hero p { 
+    font-size: 1.15rem; 
+    opacity: 0.95; 
+    max-width: 650px; 
+    margin: 0 auto; 
+} /* Подзаголовок */
+
+.search-section { 
+    display: flex; 
+    flex-wrap: wrap;
+    gap: 12px; 
+    margin-bottom: 2.5rem; 
+} /* Панель поиска */
+
+.search-section input, .search-section select {
+    padding: 12px 16px; 
+    border: 2px solid var(--border); 
+    border-radius: var(--radius);
+    flex: 1; 
+    min-width: 200px; 
+    background: var(--surface); 
+    font-size: 1rem; 
+    transition: 0.2s;
+}
+
+.search-section input:focus, .search-section select:focus { 
+    outline: none; 
+    border-color: var(--primary); 
+    box-shadow: 0 0 0 3px rgba(37,99,235,0.1); 
+} /* Подсветка при фокусе */
+
+.search-section button, .filters button, .footer-col button {
+    background: var(--primary); 
+    color: var(--surface); 
+    border: none; 
+    padding: 12px 24px;
+    border-radius: var(--radius); 
+    cursor: pointer; 
+    transition: 0.2s; 
+    font-weight: 600; 
+    font-size: 1rem;
+}
+
+.search-section button:hover, .filters button:hover, .footer-col button:hover { 
+    background: var(--primary-dark); 
+    transform: translateY(-1px); 
+} /* Эффект нажатия */
+
+/* === КАТАЛОГ === */
+
+.catalog-main h2 { 
+    text-align: center; 
+    margin-bottom: 2rem; 
+    color: var(--primary); 
+} /* Цветной заголовок */
+
+.filters { 
+    display: flex; 
+    flex-wrap: wrap; 
+    gap: 12px; 
+    margin-bottom: 2rem; 
+} /* Фильтры */
+
+.filters input, .filters select {
+    padding: 10px 14px; 
+    border: 2px solid var(--border); 
+    border-radius: var(--radius);
+    flex: 1; 
+    min-width: 180px; 
+    background: var(--surface); 
+    transition: 0.2s;
+}
+
+.filters input:focus, .filters select:focus { 
+    outline: none; 
+    border-color: var(--primary); 
+}
+
+.grid { 
+    display: grid; 
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); 
+    gap: 20px; 
+} /* Адаптивная сетка */
+
+.card {
+    border: 1px solid var(--border); 
+    padding: 1.5rem; 
+    border-radius: var(--radius);
+    background: var(--surface); 
+    transition: 0.25s; 
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+
+.card:hover { 
+    transform: translateY(-4px); 
+    box-shadow: 0 8px 20px rgba(37, 99, 235, 0.12); 
+    border-color: var(--primary); 
+} /* Подъём + синяя обводка */
+
+.card h3 { 
+    color: var(--text); 
+    margin-bottom: 8px; 
+    font-size: 1.2rem; 
+}
+
+.card .meta { 
+    color: var(--text-muted); 
+    font-size: 0.9rem; 
+    margin-bottom: 12px; 
+}
+
+.card .type {
+    display: inline-block; 
+    background: var(--accent); 
+    color: var(--surface);
+    padding: 4px 10px; 
+    border-radius: 20px; 
+    font-size: 0.8rem; 
+    font-weight: 500; 
+    margin-right: 6px;
+}
+
+.card .btn-link {
+    display: inline-block; 
+    margin-top: 12px; 
+    padding: 8px 16px;
+    border: 2px solid var(--primary); 
+    border-radius: var(--radius);
+    color: var(--primary); 
+    font-weight: 600; 
+    transition: 0.2s; 
+    text-align: center;
+}
+
+.card .btn-link:hover { 
+    background: var(--primary); 
+    color: var(--surface); 
+} /* Инверсия кнопки */
+
+/* === ФУТЕР === */
+
+footer { 
+    background: #0f172a;
+    color: #cbd5e1;
+    padding: 3rem 0 1.5rem; 
+    margin-top: auto; 
+} /* Тёмный подвал */
+
+.footer-grid { 
+    display: grid; 
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); 
+    gap: 30px; 
+    margin-bottom: 2rem; 
+}
+
+.footer-col h3 { 
+    color: var(--surface); 
+    margin-bottom: 1rem; 
+    border-bottom: 1px solid #334155; 
+    padding-bottom: 0.5rem; 
+}
+
+.footer-col p { 
+    margin-bottom: 0.5rem; 
+    font-size: 0.95rem; 
+}
+
+.footer-col form { 
+    display: flex; 
+    gap: 8px; 
+}
+
+.footer-col input { 
+    flex: 1; 
+    padding: 10px; 
+    border: 1px solid #475569; 
+    border-radius: var(--radius); 
+    background: #1e293b; 
+    color: var(--surface); 
+    transition: 0.2s; 
+}
+
+.footer-col input:focus { 
+    outline: none; 
+    border-color: var(--accent); 
+}
+
+.footer-col button { 
+    background: var(--accent); 
+    color: var(--surface); 
+    width: auto; 
+}
+
+.footer-col button:hover { 
+    background: #0f766e; 
+}
+
+.footer-bottom { 
+    text-align: center; 
+    border-top: 1px solid #334155; 
+    padding-top: 1rem; 
+    font-size: 0.85rem; 
+    color: #94a3b8; 
+}
+
+/* === ИИ-ЧАТ ВИДЖЕТ === */
+
+.chat-widget { 
+    position: fixed;
+    bottom: 24px; 
+    right: 24px; 
+    z-index: 1000; 
+}
+
+.chat-toggle {
+    background: var(--primary); 
+    color: var(--surface); 
+    border: none;
+    padding: 14px 22px; 
+    border-radius: 50px; 
+    cursor: pointer; 
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3); 
+    transition: 0.2s;
+}
+
+.chat-toggle:hover { 
+    background: var(--primary-dark); 
+    transform: scale(1.05); 
+}
+
+.chat-window {
+    position: absolute; 
+    bottom: 65px; 
+    right: 0; 
+    width: 340px;
+    background: var(--surface); 
+    border: 1px solid var(--border); 
+    border-radius: 14px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15); 
+    display: flex; 
+    flex-direction: column; 
+    overflow: hidden;
+}
+
+.hidden { 
+    display: none !important; 
+}
+
+.chat-header { 
+    background: var(--primary); 
+    color: var(--surface); 
+    padding: 12px 16px; 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+}
+
+.chat-header h3 { 
+    margin: 0; 
+    font-size: 1rem; 
+}
+
+.chat-close { 
+    background: none; 
+    border: none; 
+    color: var(--surface); 
+    font-size: 1.5rem; 
+    cursor: pointer; 
+    line-height: 1; 
+}
+
+.chat-messages { 
+    height: 320px; 
+    overflow-y: auto; 
+    padding: 12px; 
+    display: flex; 
+    flex-direction: column; 
+    gap: 10px; 
+    background: #f1f5f9; 
+}
+
+.message { 
+    max-width: 85%; 
+    padding: 10px 14px; 
+    border-radius: 14px; 
+    font-size: 0.9rem; 
+    line-height: 1.5; 
+    word-break: break-word;
+}
+
+.message.user { 
+    align-self: flex-end; 
+    background: var(--primary); 
+    color: var(--surface); 
+    border-bottom-right-radius: 4px; 
+}
+
+.message.bot { 
+    align-self: flex-start; 
+    background: var(--surface); 
+    border: 1px solid var(--border); 
+    color: var(--text); 
+    border-bottom-left-radius: 4px; 
+}
+
+.chat-input-area { 
+    display: flex; 
+    border-top: 1px solid var(--border); 
+}
+
+.chat-input-area input { 
+    flex: 1; 
+    padding: 12px; 
+    border: none; 
+    outline: none; 
+    background: transparent; 
+}
+
+.chat-input-area button { 
+    border: none; 
+    background: var(--primary); 
+    color: var(--surface); 
+    padding: 0 16px; 
+    transition: 0.2s;
+}
+
+.chat-input-area button:hover { 
+    background: var(--primary-dark); 
+}
+
+/* === АДАПТИВНОСТЬ === */
+@media (max-width: 768px) {
+
+    .burger { 
+        display: block; 
+    }
+
+    .nav-links { 
+        position: absolute; 
+        top: 100%; left: 0; 
+        right: 0; 
+        background: var(--primary); 
+        flex-direction: column; 
+        padding: 1.5rem; 
+        transform: translateY(-10px); 
+        opacity: 0; 
+        pointer-events: none; 
+        transition: 0.3s; 
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15); 
+    }
+
+    .nav-links.open { 
+        transform: translateY(0); 
+        opacity: 1; 
+        pointer-events: all; 
+    }
+
+    .search-section, .filters { 
+        flex-direction: column; 
+    }
+
+    .hero h1 { 
+        font-size: 2.2rem; 
+    }
+
+    .chat-window { 
+        width: calc(100vw - 40px); right: -10px; 
+    }
+}
+
+/* === СТИЛИ ДЛЯ КАРТОЧЕК С ОБЛОЖКАМИ === */
+
+.book-info-card {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+}
+
+.book-cover-container {
+    flex-shrink: 0;
+    width: 128px;
+}
+
+.book-cover {
+    width: 100%;
+    height: auto;
+    border-radius: 6px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.book-details {
+    flex: 1;
+}
+
+.book-desc {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin: 12px 0;
+    line-height: 1.6;
+}
+
+/* === МОДАЛЬНОЕ ОКНО === */
+
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(15, 23, 42, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+    padding: 20px;
+}
+
+.modal-content {
+    background: var(--surface);
+    border-radius: 14px;
+    max-width: 700px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+}
+
+.modal-header {
+    background: var(--primary);
+    color: var(--surface);
+    padding: 16px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-radius: 14px 14px 0 0;
+}
+
+.modal-header h2 {
+    margin: 0;
+    font-size: 1.3rem;
+}
+
+.modal-close {
+    background: none;
+    border: none;
+    color: var(--surface);
+    font-size: 2rem;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.modal-body {
+    padding: 24px;
+}
+
+.modal-book-view {
+    display: flex;
+    gap: 30px;
+    align-items: flex-start;
+}
+
+.modal-book-cover {
+    width: 180px;
+    border-radius: 8px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+}
+
+.modal-book-info h3 {
+    margin-bottom: 12px;
+    color: var(--text);
+}
+
+.modal-book-info p {
+    margin-bottom: 8px;
+}
+
+.modal-desc {
+    margin-top: 15px;
+    padding: 15px;
+    background: var(--bg);
+    border-radius: 8px;
+    font-size: 0.95rem;
+    line-height: 1.7;
+}
+
+/* === КНОПКА "НАЙТИ ИНФО" В КАТАЛОГЕ === */
+
+.btn-info {
+    background: var(--accent);
+    color: var(--surface);
+    border: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    margin-left: 10px;
+    transition: 0.2s;
+}
+
+.btn-info:hover {
+    background: #0f766e;
+}
+
+/* === АДАПТИВНОСТЬ === */
+
+@media (max-width: 768px) {
+    
+    .book-info-card {
+        flex-direction: column;
+    }
+    
+    .book-cover-container {
+        width: 100%;
+        text-align: center;
+    }
+    
+    .book-cover {
+        width: 150px;
+    }
+    
+    .modal-book-view {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+    
+    .modal-book-cover {
+        width: 200px;
+    }
+}
+
+/* === КАРТОЧКА С ОБЛОЖКОЙ === */
+.card-inner { 
+    display: flex; 
+    gap: 14px; 
+    align-items: flex-start; 
+}
+
+.card-cover { 
+    flex-shrink: 0; 
+    width: 90px; 
+    height: 120px; 
+    border-radius: 6px; 
+    overflow: hidden; 
+    background: var(--bg); 
+    border: 1px solid var(--border); 
+}
+
+.card-cover img { 
+    width: 100%; 
+    height: 100%; 
+    object-fit: cover; 
+    display: block; 
+}
+
+.card-body { 
+    flex: 1; 
+    min-width: 0; 
+}
+
+.btn-open { 
+    background: var(--primary); 
+    color: var(--surface); 
+    border: none; 
+    padding: 8px 16px; 
+    border-radius: var(--radius); 
+    font-weight: 600; 
+    cursor: pointer; 
+    transition: 0.2s; 
+}
+
+.btn-open:hover { 
+    background: var(--primary-dark); 
+}
+
+#loadMoreBtn { 
+    background: var(--primary); 
+    color: var(--surface); 
+    border: none; 
+    padding: 12px 30px; 
+    border-radius: 50px; 
+    font-weight: 600; 
+    font-size: 1rem; 
+    cursor: pointer; 
+    transition: 0.2s; 
+    box-shadow: 0 4px 12px rgba(37,99,235,0.25); 
+}
+
+#loadMoreBtn:hover { 
+    background: var(--primary-dark); 
+    transform: translateY(-1px); 
+}
+
+@media (max-width: 768px) { 
+    .card-inner { 
+        flex-direction: column; 
+    }
+    .card-cover { 
+        width: 100%; 
+        height: 170px; 
+    }
+    .card-cover img { 
+        object-fit: contain; 
+        background: #fff; 
+    }
+}

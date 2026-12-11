@@ -1,0 +1,84 @@
+<!DOCTYPE html> <!-- Объявление типа документа HTML5 -->
+<html lang="ru"> <!-- Корневой элемент, язык русский -->
+<head>
+    <meta charset="UTF-8"> <!-- Кодировка UTF-8 для кириллицы -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Адаптивность под мобильные -->
+    <title>УчебникAI | Главная</title> <!-- Заголовок вкладки -->
+    <link rel="stylesheet" href="style.css"> <!-- Подключение внешних стилей -->
+</head>
+<body>
+    <header> <!-- Шапка сайта -->
+        <div class="container header-inner"> <!-- Контейнер с ограничением ширины -->
+            <a href="index.html" class="logo">📚 УчебникAI</a> <!-- Логотип-ссылка -->
+            <nav> <!-- Блок навигации -->
+                <ul class="nav-links"> <!-- Список пунктов меню -->
+                    <li><a href="index.html" class="active">Главная</a></li> <!-- Активная ссылка -->
+                    <li><a href="catalog.html">Каталог</a></li>
+                </ul>
+            </nav>
+            <button class="burger" aria-label="Открыть меню">☰</button> <!-- Кнопка мобильного меню -->
+        </div>
+    </header>
+    <main> <!-- Основной контент страницы -->
+        <section class="hero"> <!-- Главный экран -->
+            <div class="container">
+                <h1>Найди учебник за секунду</h1> <!-- Заголовок -->
+                <p>Умный поиск по учебникам, презентациям, докладам и проектам для 1–11 классов</p> <!-- Подзаголовок -->
+            </div>
+        </section>
+        <section class="search-section container"> <!-- Панель поиска -->
+            <input type="text" id="mainSearch" placeholder="Опишите, что ищете (например: учебник физики 9 класс)"> <!-- Поле ввода -->
+            <button id="mainSearchBtn">🔍 Найти с ИИ</button> <!-- Кнопка запуска поиска -->
+            <select id="mainGradeFilter"><option value="all">Все классы</option></select> <!-- Фильтр классов -->
+        </section>
+        <section class="book-lookup-section container">
+            <h2>📚 Найти информацию о книге</h2>
+            <p style="text-align:center;color:var(--text-muted);margin-bottom:20px">
+                Введите название, автора или ISBN — получите обложку и полное описание
+            </p>
+            <div class="search-section">
+                <input type="text" id="bookLookupInput" placeholder="Например: Алгебра 7 класс Макарычев">
+                <button id="bookLookupBtn"> Найти книгу</button>
+            </div>
+            <div id="bookLookupResults" class="grid" style="margin-top:30px"></div>
+        </section>
+        <section id="mainResults" class="container results-area"></section> <!-- Контейнер результатов поиска -->
+    </main>
+    <footer> <!-- Подвал сайта -->
+        <div class="container footer-grid"> <!-- Сетка колонок подвала -->
+            <div class="footer-col"> <!-- Колонка: О проекте -->
+                <h3>О проекте</h3>
+                <p>«УчебникAI» — бесплатная платформа для быстрого поиска учебной литературы. Объединяет учебники, презентации, доклады и проекты в единую систему с интеллектуальным поиском.</p>
+            </div>
+            <div class="footer-col"> <!-- Колонка: Контакты -->
+                <h3>Контакты</h3>
+                <p>📧 support@uchebnikai.ru</p>
+                <p>📍 Школьный проект, г. Москва</p>
+                <p>💡 Предложения: пишите на почту или через форму справа</p>
+            </div>
+            <div class="footer-col"> <!-- Колонка: Быстрая связь -->
+                <h3>Быстрая связь</h3>
+                <form id="footerForm">
+                    <input type="email" placeholder="Ваш email" required> <!-- Поле почты -->
+                    <button type="submit">Подписаться</button> <!-- Кнопка подписки -->
+                </form>
+            </div>
+        </div>
+        <div class="container footer-bottom">© 2026 УчебникAI. Все права защищены.</div> <!-- Копирайт -->
+    </footer>
+    <!-- Плавающий виджет ИИ-чата -->
+    <div id="chatWidget" class="chat-widget">
+        <button id="chatToggle" class="chat-toggle">💬 ИИ-помощник</button>
+        <div id="chatWindow" class="chat-window hidden">
+            <div class="chat-header"><h3>🤖 Ассистент</h3><button id="chatClose">×</button></div>
+            <div id="chatMessages" class="chat-messages"></div>
+            <div class="chat-input-area">
+                <input type="text" id="chatInput" placeholder="Задайте вопрос...">
+                <button id="chatSend">➤</button>
+            </div>
+        </div>
+    </div>
+    <script src="config.local.js"></script>
+    <script src="script.js"></script> <!-- Подключение логики -->
+</body>
+</html>

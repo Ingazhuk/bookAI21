@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>УчебникAI | Каталог</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="container header-inner">
+            <a href="index.html" class="logo">📚 УчебникAI</a>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="catalog.html" class="active">Каталог</a></li>
+                </ul>
+            </nav>
+            <button class="burger" aria-label="Открыть меню">☰</button>
+        </div>
+    </header>
+    <main class="container catalog-main">
+        <h2>Каталог материалов</h2>
+        <div class="filters"> <!-- Панель фильтров -->
+            <input type="text" id="catalogSearch" placeholder="Поиск по названию, автору или теме...">
+            <select id="typeFilter">
+                <option value="all">Все типы</option>
+                <option value="учебник">Учебники</option>
+                <option value="презентация">Презентации</option>
+                <option value="доклад">Доклады</option>
+                <option value="проект">Проекты</option>
+            </select>
+            <select id="catalogGradeFilter"><option value="all">Все классы</option></select>
+            <button id="applyFilters">Применить</button>
+        </div>
+        <div id="catalogGrid" class="grid"></div> <!-- Сетка карточек (заполняется JS) -->
+        <p id="catalogCounter" style="text-align:center;color:var(--text-muted);margin:20px 0 10px"></p>
+        <div style="text-align:center;margin-bottom:30px">
+            <button id="loadMoreBtn">Показать ещё ↓</button>
+        </div>
+    </main>
+    <footer>
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <h3>О проекте</h3>
+                <p>«УчебникAI» — бесплатная платформа для быстрого поиска учебной литературы. Объединяет учебники, презентации, доклады и проекты в единую систему с интеллектуальным поиском.</p>
+            </div>
+            <div class="footer-col">
+                <h3>Контакты</h3>
+                <p>📧 support@uchebnikai.ru</p>
+                <p>📍 Школьный проект, г. Москва</p>
+                <p>💡 Предложения: пишите на почту или через форму справа</p>
+            </div>
+            <div class="footer-col">
+                <h3>Быстрая связь</h3>
+                <form id="footerForm">
+                    <input type="email" placeholder="Ваш email" required>
+                    <button type="submit">Подписаться</button>
+                </form>
+            </div>
+        </div>
+        <div class="container footer-bottom">© 2026 УчебникAI. Все права защищены.</div>
+    </footer>
+    <div id="chatWidget" class="chat-widget">
+        <button id="chatToggle" class="chat-toggle">💬 ИИ-помощник</button>
+        <div id="chatWindow" class="chat-window hidden">
+            <div class="chat-header"><h3>🤖 Ассистент</h3><button id="chatClose">×</button></div>
+            <div id="chatMessages" class="chat-messages"></div>
+            <div class="chat-input-area">
+                <input type="text" id="chatInput" placeholder="Задайте вопрос...">
+                <button id="chatSend">➤</button>
+            </div>
+        </div>
+    </div>
+    <script src="config.local.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
